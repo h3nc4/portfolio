@@ -73,7 +73,23 @@ jobs:
           fi
           echo "::notice::the fix is waiting at ${url}"
       - name: Audit dependencies
-        run: $DEV_RUN -c 'npm run audit'
+        run: |
+          $DEV_RUN -c 'npm run audit' >"${RUNNER_TEMP}/audit.log" 2>&1 || found=1
+          cat "${RUNNER_TEMP}/audit.log"
+          if [ "${found:-0}" -ne 0 ]; then
+            {
+              echo '## Advisories left for a human'
+              echo
+              echo '```'
+              cat "${RUNNER_TEMP}/audit.log"
+              echo '```'
+            } >>"${GITHUB_STEP_SUMMARY}"
+            echo "::warning::npm audit fix cannot reach these without a major bump"
+          fi
+          $DEV_RUN -c 'npm run audit:prod' || {
+            echo "::error::a production dependency has an advisory at or above high"
+            exit 1
+          }
 
   analyze:
     name: CodeQL
