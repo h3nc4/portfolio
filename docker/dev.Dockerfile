@@ -43,7 +43,7 @@ ARG APT_MIRROR="http://debian.lan.h3nc4.com"
 
 ################################################################################
 # Shared builder image
-FROM debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS builder-base
+FROM docker.io/library/debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS builder-base
 
 ARG APT_MIRROR
 RUN host="${APT_MIRROR#http://}"; \
@@ -85,7 +85,7 @@ RUN cd "/rootfs/usr/local/bin" && ln -s ../../../opt/node/bin/* .
 
 ################################################################################
 # Debian main stage
-FROM h3nc4/dev-base:debian-13@sha256:c040ca0fec4d29b6cde3571d2105e53f0adfc46c148dd89b01f72294befc80ca AS main
+FROM ghcr.io/h3nc4/dev-base:debian-13@sha256:c040ca0fec4d29b6cde3571d2105e53f0adfc46c148dd89b01f72294befc80ca AS main
 
 # dev-base ends as the dev user, and the steps below need root.
 USER root
@@ -132,6 +132,8 @@ ENV USER="${USER}" \
   LC_ALL="en_US.UTF-8"
 
 COPY --from=main / /
+
+LABEL org.opencontainers.image.source="https://github.com/h3nc4/Portfolio"
 
 USER "${USER}"
 
