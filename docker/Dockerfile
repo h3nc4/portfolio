@@ -50,7 +50,7 @@ RUN find /rootfs/static -type f \
 # Nginx builder stage
 FROM docker.io/library/busybox:musl@sha256:80e38f9a1b39188b8bdb28879178edb322a4402b081a9aedda1924609decd6f6 AS nginx-builder
 
-COPY --from=docker.io/h3nc4/nginx-slim@sha256:97eb8a7780ecaba25c385810aa94750c3e352d2db05c526a3bd006d27c88bddf / /rootfs/
+COPY --from=docker.io/h3nc4/nginx-slim@sha256:3029cc39c9a0f42e08e4f7178e8c2912bc1087e3417fea913a7e1ad0880ebc0b / /rootfs/
 
 # Copy and minify nginx config
 COPY "nginx.conf" "/rootfs/nginx.conf"
