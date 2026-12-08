@@ -51,6 +51,11 @@
       ]
     },
     {
+      "description": "typescript 7 is the native build with no JS API, and typescript-eslint and astro check do not support it",
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<7"
+    },
+    {
       "groupName": "tailwind",
       "matchPackageNames": ["/^tailwindcss/", "/^@tailwindcss/", "/^prettier-plugin-tailwindcss/"]
     },
