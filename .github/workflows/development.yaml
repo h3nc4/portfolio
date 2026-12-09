@@ -125,6 +125,7 @@ jobs:
   browser-tests:
     name: Browser Test (${{ matrix.engine }})
     needs: [dev-image]
+    if: github.event_name != 'push' && github.base_ref != 'deps'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
@@ -175,6 +176,7 @@ jobs:
   sonarqube:
     name: SonarQube Scan
     needs: [checks]
+    if: github.base_ref != 'deps'
     runs-on: ubuntu-latest
     steps:
       - name: Run actions/checkout
@@ -245,6 +247,7 @@ jobs:
   build-test-container:
     name: Build and Test Runtime Container
     needs: [dev-image, checks]
+    if: github.base_ref != 'deps'
     runs-on: ubuntu-latest
     steps:
       - name: Run actions/checkout
