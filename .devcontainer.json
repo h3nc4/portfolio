@@ -1,6 +1,6 @@
 {
   "name": "Portfolio",
-  "image": "ghcr.io/h3nc4/portfolio-dev:32",
+  "image": "ghcr.io/h3nc4/portfolio-dev:33",
   "initializeCommand": "${localWorkspaceFolder}/scripts/devcontainer-init.sh",
   "runArgs": ["--name=portfolio-devcontainer", "--network=host"],
   "remoteUser": "dev",
