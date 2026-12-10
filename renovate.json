@@ -4,16 +4,18 @@
   "assignAutomerge": true,
   "prConcurrentLimit": 0,
   "prHourlyLimit": 0,
+  "schedule": ["before 4am"],
   "gitIgnoredAuthors": ["41898282+github-actions[bot]@users.noreply.github.com"],
   "lockFileMaintenance": {
     "enabled": true,
     "addLabels": ["automerge"],
     "automerge": true,
-    "schedule": ["before 4am"]
+    "schedule": ["before 4am on monday"]
   },
   "vulnerabilityAlerts": {
     "description": "Deliberately unscheduled: advisory fixes should not wait for the nightly window",
     "enabled": true,
+    "schedule": ["at any time"],
     "addLabels": ["automerge", "security"],
     "automerge": true,
     "platformAutomerge": true,
