@@ -19,7 +19,7 @@
 
 ########################################
 # Node.js versions
-ARG NODE_VERSION="26.15.0"
+ARG NODE_VERSION="26.15.1"
 ARG NODE_DISTRO="node-v${NODE_VERSION}-linux-x64"
 
 ########################################
