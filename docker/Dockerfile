@@ -19,7 +19,7 @@
 
 ################################################################################
 # Build stage
-ARG DEV_IMAGE="ghcr.io/h3nc4/portfolio-dev:latest@sha256:ff541a695b934b6324d6b59d90940229784bced3d24d9868ba2c66101dacb2f0"
+ARG DEV_IMAGE="ghcr.io/h3nc4/portfolio-dev:latest@sha256:a1ff3f831e7bb01a77d03ad7c7ae3edf08a1d2a91496b2ea70d923e15c9853a8"
 
 FROM ${DEV_IMAGE} AS portfolio-builder
 
@@ -48,9 +48,9 @@ RUN find /rootfs/static -type f \
 
 ################################################################################
 # Nginx builder stage
-FROM docker.io/library/busybox:musl@sha256:85e6d0ef3fa63059514f71dd0fb0b8f0a99f01a509f25b3bfdfa0bb43a2e97e5 AS nginx-builder
+FROM docker.io/library/busybox:musl@sha256:d08c8fa1bd2ff48a2e28bab531d5076edf66eed42730a526557206210ebe529c AS nginx-builder
 
-COPY --from=docker.io/h3nc4/nginx-slim@sha256:3029cc39c9a0f42e08e4f7178e8c2912bc1087e3417fea913a7e1ad0880ebc0b / /rootfs/
+COPY --from=docker.io/h3nc4/nginx-slim@sha256:d3b23a075822d018b00c8be9088e9966b6ff433581c1798e38f95a4db57126ac / /rootfs/
 
 # Copy and minify nginx config
 COPY "nginx.conf" "/rootfs/nginx.conf"
