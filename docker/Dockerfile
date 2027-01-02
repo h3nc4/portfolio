@@ -19,7 +19,7 @@
 
 ################################################################################
 # Build stage
-ARG DEV_IMAGE="ghcr.io/h3nc4/portfolio-dev:latest@sha256:d1489abddcb667ab4bafb1b3dc1a1cd0eb3a56ea72a827d85ab936d11d9a693c"
+ARG DEV_IMAGE="ghcr.io/h3nc4/portfolio-dev:latest@sha256:18e2fae7ca0377bdd3d4f4bdce67403ed90ed7b21e8959786fb00b25541ea1f6"
 
 FROM ${DEV_IMAGE} AS portfolio-builder
 
